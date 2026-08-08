@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PIAS - Accounting Diagnostic | Pakistan International Academy for Studies</title>
+<meta name="description" content="10 exam-style Edexcel IGCSE Accounting questions. Find your gaps in 3 minutes, then claim your free 1-week trial with PIAS.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --navy-deep:#0A1B33;
+    --navy-card:#12274B;
+    --navy-card-2:#16305C;
+    --navy-line:#2A4571;
+    --gold-1:#C79A3D;
+    --gold-2:#F0D585;
+    --gold-3:#8A6A22;
+    --cream:#F6F1E2;
+    --cream-dim:#B9C3DA;
+    --mint:#3ECF8E;
+    --coral:#FF6B6B;
+    --radius:20px;
+    --serif:'Bricolage Grotesque', sans-serif;
+    --sans:'IBM Plex Sans', sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--navy-deep);
+    color:var(--cream);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  /* ---------- background texture ---------- */
+  .grid-bg{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    background-image:
+      linear-gradient(rgba(240,213,133,0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(240,213,133,0.055) 1px, transparent 1px);
+    background-size:42px 42px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%, #000 40%, transparent 90%);
+    mask-image:radial-gradient(ellipse 90% 70% at 50% 0%, #000 40%, transparent 90%);
+    pointer-events:none;
+  }
+  .glow{
+    position:fixed;
+    top:-20%;
+    left:50%;
+    transform:translateX(-50%);
+    width:900px;
+    height:900px;
+    background:radial-gradient(circle, rgba(199,154,61,0.16) 0%, transparent 65%);
+    z-index:0;
+    pointer-events:none;
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width:640px;
+    margin:0 auto;
+    padding:0 22px 80px;
+  }
+
+  a{color:inherit;}
+
+  /* ---------- nav ---------- */
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 0 8px;
+  }
+  .nav-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:1.15rem;
+    letter-spacing:0.01em;
+  }
+  .nav-brand img{width:30px;height:30px;border-radius:50%;background:var(--cream);padding:3px;}
+  .nav-eyebrow{
+    font-size:0.68rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--cream-dim);
+    border:1px solid var(--navy-line);
+    padding:6px 12px;
+    border-radius:100px;
+  }
+
+  /* ---------- screens ---------- */
+  .screen{display:none;}
+  .screen.active{display:block; animation:fadeUp .5s ease both;}
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    padding-top:28px;
+    text-align:center;
+  }
+  .logo-badge{
+    width:96px;
+    height:96px;
+    margin:6px auto 26px;
+    border-radius:50%;
+    background:var(--cream);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 12px 28px rgba(0,0,0,0.35);
+  }
+  .logo-badge img{
+    width:70px;
+    height:70px;
+    object-fit:contain;
+  }
+
+  .badge-row{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+  }
+  .badge-chip{
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    padding:6px 12px;
+    border-radius:100px;
+    border:1px solid var(--navy-line);
+    color:var(--cream-dim);
+    background:rgba(255,255,255,0.02);
+  }
+
+  h1.hero-title{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:2.75rem;
+    line-height:1.06;
+    letter-spacing:-0.02em;
+    margin:0 0 14px;
+  }
+  h1.hero-title em{
+    font-style:normal;
+    font-weight:800;
+    background:linear-gradient(100deg, var(--gold-2), var(--gold-1) 60%, var(--gold-3));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero-sub{
+    color:var(--cream-dim);
+    font-size:1rem;
+    line-height:1.6;
+    max-width:440px;
+    margin:0 auto 30px;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-family:var(--sans);
+    font-weight:600;
+    font-size:1rem;
+    border:none;
+    cursor:pointer;
+    border-radius:100px;
+    padding:17px 30px;
+    transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{
+    background:linear-gradient(100deg, var(--gold-2), var(--gold-1));
+    color:#20140A;
+    box-shadow:0 14px 30px -10px rgba(199,154,61,0.55);
+    width:100%;
+  }
+  .btn-primary:hover{filter:brightness(1.06); box-shadow:0 18px 36px -8px rgba(199,154,61,0.65);}
+  .btn-ghost{
+    background:transparent;
+    color:var(--cream);
+    border:1px solid var(--navy-line);
+  }
+  .btn-ghost:hover{border-color:var(--gold-1); color:var(--gold-2);}
+
+  .meta-row{
+    display:flex;
+    justify-content:center;
+    gap:22px;
+    margin-top:22px;
+    color:var(--cream-dim);
+    font-size:0.82rem;
+  }
+  .meta-row span{display:flex; align-items:center; gap:6px;}
+  .mi{width:15px; height:15px; flex-shrink:0; color:var(--gold-2);}
+
+  .divider{
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--navy-line), transparent);
+    margin:44px 0;
+  }
+
+  .preview-card{
+    background:var(--navy-card);
+    border:1px solid var(--navy-line);
+    border-radius:var(--radius);
+    padding:22px 22px 20px;
+    text-align:left;
+    margin-bottom:14px;
+  }
+  .preview-eyebrow{
+    font-size:0.68rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-2);
+    margin-bottom:8px;
+    display:block;
+    font-weight:600;
+  }
+  .preview-title{
+    font-family:var(--serif);
+    font-size:1.25rem;
+    font-weight:700;
+    margin:0 0 6px;
+  }
+  .preview-desc{
+    color:var(--cream-dim);
+    font-size:0.9rem;
+    line-height:1.55;
+    margin:0;
+  }
+
+  /* ============ QUIZ ============ */
+  .quiz-header{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:18px 0 8px;
+  }
+  .qh-info{flex:1;}
+  .qh-count{
+    font-size:0.78rem;
+    color:var(--cream-dim);
+    letter-spacing:0.04em;
+  }
+  .qh-bar{
+    height:5px;
+    background:var(--navy-card-2);
+    border-radius:10px;
+    margin-top:6px;
+    overflow:hidden;
+  }
+  .qh-bar-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, var(--gold-1), var(--gold-2));
+    border-radius:10px;
+    transition:width .5s cubic-bezier(.4,0,.2,1);
+  }
+  .qh-xp{
+    font-family:var(--sans);
+    font-weight:800;
+    font-size:1rem;
+    color:var(--gold-2);
+    text-align:right;
+    white-space:nowrap;
+  }
+  .qh-xp small{
+    display:block;
+    font-family:var(--sans);
+    font-weight:500;
+    font-size:0.62rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--cream-dim);
+  }
+
+  .q-card{
+    background:var(--navy-card);
+    border:1px solid var(--navy-line);
+    border-radius:var(--radius);
+    padding:26px 22px 24px;
+    margin-top:18px;
+  }
+  .q-topic{
+    display:inline-block;
+    font-size:0.66rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold-2);
+    background:rgba(240,213,133,0.09);
+    border:1px solid rgba(240,213,133,0.25);
+    padding:5px 11px;
+    border-radius:100px;
+    margin-bottom:16px;
+    font-weight:600;
+  }
+  .q-text{
+    font-family:var(--serif);
+    font-size:1.4rem;
+    line-height:1.3;
+    font-weight:700;
+    margin:0 0 22px;
+  }
+
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .opt{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-align:left;
+    background:var(--navy-card-2);
+    border:1px solid var(--navy-line);
+    color:var(--cream);
+    font-family:var(--sans);
+    font-size:0.94rem;
+    line-height:1.4;
+    padding:14px 15px;
+    border-radius:13px;
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease, transform .1s ease;
+  }
+  .opt:hover:not(:disabled){border-color:var(--gold-1);}
+  .opt:active:not(:disabled){transform:scale(0.99);}
+  .opt-letter{
+    flex-shrink:0;
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.06);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:0.78rem;
+    color:var(--cream-dim);
+  }
+  .opt:disabled{cursor:default;}
+  .opt.correct{
+    border-color:var(--mint);
+    background:rgba(62,207,142,0.12);
+  }
+  .opt.correct .opt-letter{background:var(--mint); color:#04301C;}
+  .opt.wrong{
+    border-color:var(--coral);
+    background:rgba(255,107,107,0.1);
+  }
+  .opt.wrong .opt-letter{background:var(--coral); color:#360404;}
+  .opt.dim{opacity:0.4;}
+
+  .explain{
+    margin-top:18px;
+    padding:16px 16px;
+    border-radius:13px;
+    border:1px solid var(--navy-line);
+    background:rgba(255,255,255,0.02);
+    font-size:0.88rem;
+    line-height:1.6;
+    color:var(--cream-dim);
+    display:none;
+  }
+  .explain.show{display:block; animation:fadeUp .35s ease both;}
+  .explain b{color:var(--cream); font-weight:600;}
+  .explain .tag{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-weight:700;
+    margin-bottom:8px;
+  }
+  .tag.right{color:var(--mint);}
+  .tag.wrong{color:var(--coral);}
+  .ic{width:14px; height:14px; flex-shrink:0; display:inline-block; vertical-align:-2px;}
+
+  .next-row{
+    margin-top:20px;
+    display:none;
+  }
+  .next-row.show{display:block; animation:fadeUp .3s ease both;}
+
+  /* ============ RESULTS ============ */
+  .results{
+    text-align:center;
+    padding-top:20px;
+  }
+
+  .result-score{
+    font-family:var(--serif);
+    font-size:4.5rem;
+    font-weight:800;
+    line-height:1;
+    background:linear-gradient(100deg, var(--gold-2), var(--gold-1));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    margin-bottom:2px;
+  }
+  .result-outof{
+    color:var(--cream-dim);
+    font-size:0.95rem;
+    margin-bottom:18px;
+  }
+  .result-tier{
+    font-family:var(--serif);
+    font-size:1.6rem;
+    font-weight:700;
+    margin-bottom:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+  }
+  .result-tier .ic{width:22px; height:22px; color:var(--gold-2);}
+  .result-msg{
+    color:var(--cream-dim);
+    font-size:0.95rem;
+    line-height:1.6;
+    max-width:420px;
+    margin:0 auto 30px;
+  }
+
+  .recap{
+    text-align:left;
+    margin:30px 0;
+  }
+  .recap-title{
+    font-family:var(--serif);
+    font-size:1.15rem;
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  .recap-item{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid var(--navy-line);
+    font-size:0.88rem;
+  }
+  .recap-item:last-child{border-bottom:none;}
+  .recap-icon{
+    flex-shrink:0;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:0.72rem;
+    font-weight:700;
+    margin-top:1px;
+  }
+  .recap-icon .ic{width:11px; height:11px;}
+  .recap-icon.r{background:rgba(62,207,142,0.15); color:var(--mint);}
+  .recap-icon.w{background:rgba(255,107,107,0.15); color:var(--coral);}
+  .recap-q{color:var(--cream-dim); line-height:1.5;}
+
+  .cta-card{
+    background:linear-gradient(160deg, var(--navy-card-2), var(--navy-card));
+    border:1px solid var(--gold-3);
+    border-radius:var(--radius);
+    padding:28px 24px;
+    margin:34px 0 18px;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-card::before{
+    content:"";
+    position:absolute;
+    top:-60px; right:-60px;
+    width:180px; height:180px;
+    background:radial-gradient(circle, rgba(240,213,133,0.18), transparent 70%);
+  }
+  .cta-eyebrow{
+    font-size:0.68rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-2);
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .cta-title{
+    font-family:var(--serif);
+    font-size:1.5rem;
+    font-weight:700;
+    margin:0 0 10px;
+    position:relative;
+  }
+  .cta-desc{
+    color:var(--cream-dim);
+    font-size:0.9rem;
+    line-height:1.6;
+    margin:0 0 20px;
+    position:relative;
+  }
+
+  .share-row{
+    display:flex;
+    gap:10px;
+    margin-top:12px;
+  }
+  .share-row .btn-ghost{flex:1; padding:13px 16px; font-size:0.88rem;}
+
+  .foot{
+    text-align:center;
+    color:var(--cream-dim);
+    font-size:0.78rem;
+    margin-top:40px;
+    line-height:1.7;
+  }
+  .foot a{color:var(--gold-2); text-decoration:none; font-weight:600;}
+
+  /* toast */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:26px;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--gold-2);
+    color:#20140A;
+    font-weight:600;
+    font-size:0.85rem;
+    padding:12px 20px;
+    border-radius:100px;
+    opacity:0;
+    transition:all .3s ease;
+    z-index:50;
+    pointer-events:none;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  /* confetti */
+  #confetti-canvas{
+    position:fixed; inset:0; z-index:40; pointer-events:none;
+  }
+
+  @media (max-width:420px){
+    h1.hero-title{font-size:2.1rem;}
+    .q-text{font-size:1.14rem;}
+    .result-score{font-size:3.2rem;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="glow"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<div class="wrap">
+
+  <div class="nav">
+    <div class="nav-brand">
+      <img src="assets/logo.png" alt="PIAS crest">
+      PIAS
+    </div>
+    <div class="nav-eyebrow">Free Diagnostic</div>
+  </div>
+
+  <!-- ============ HERO SCREEN ============ -->
+  <section class="screen active" id="screen-hero">
+    <div class="hero">
+
+      <div class="logo-badge">
+        <img src="assets/logo.png" alt="PIAS logo">
+      </div>
+
+      <div class="badge-row">
+        <span class="badge-chip">Cambridge</span>
+        <span class="badge-chip">Edexcel</span>
+        <span class="badge-chip">O &amp; A Levels</span>
+      </div>
+
+      <h1 class="hero-title">Is your Accounting<br> actually <em>exam-ready?</em></h1>
+      <p class="hero-sub">10 real Edexcel IGCSE-style questions. No login, no essays - just straight answers and the explanation examiners actually want to see. Takes about 3 minutes.</p>
+
+      <button class="btn btn-primary" onclick="startQuiz()">Start the quiz →</button>
+
+      <div class="meta-row">
+        <span><svg class="mi" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4l2.6 2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> ~3 min</span>
+        <span><svg class="mi" viewBox="0 0 20 20" fill="none"><rect x="4" y="3" width="12" height="14" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M7 7.5h6M7 10.5h6M7 13.5h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> 10 questions</span>
+        <span><svg class="mi" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="1" fill="currentColor"/></svg> Instant score</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="preview-card">
+        <span class="preview-eyebrow">Why this exists</span>
+        <p class="preview-title">Most students lose marks on wording, not working.</p>
+        <p class="preview-desc">Statement of Financial Position, not Balance Sheet. Trade Receivables, not Debtors. This quiz is built directly off the IFRS terminology examiners are marking against right now - so you find your gaps before the real paper does.</p>
+      </div>
+
+      <div class="preview-card" style="margin-bottom:0;">
+        <span class="preview-eyebrow">After the quiz</span>
+        <p class="preview-title">Get matched to a free 1-week trial class.</p>
+        <p class="preview-desc">Live with Eng. Muhammad Mikram and PIAS's other subject teachers, built around exactly where your score shows you're weakest - Accounting concepts, documentation, or correction of errors.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ QUIZ SCREEN ============ -->
+  <section class="screen" id="screen-quiz">
+    <div class="quiz-header">
+      <div class="qh-info">
+        <div class="qh-count" id="qCount">Question 1 of 10</div>
+        <div class="qh-bar"><div class="qh-bar-fill" id="qBar"></div></div>
+      </div>
+      <div class="qh-xp"><small>XP</small><span id="xpCount">0</span></div>
+    </div>
+
+    <div class="q-card">
+      <span class="q-topic" id="qTopic">Topic</span>
+      <p class="q-text" id="qText">Question text</p>
+      <div class="options" id="qOptions"></div>
+      <div class="explain" id="qExplain"></div>
+      <div class="next-row" id="nextRow">
+        <button class="btn btn-primary" onclick="nextQuestion()" id="nextBtn">Next question →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS SCREEN ============ -->
+  <section class="screen" id="screen-results">
+    <div class="results">
+      <div class="logo-badge">
+        <img src="assets/logo.png" alt="PIAS logo">
+      </div>
+      <div class="result-score" id="scoreNum">0</div>
+      <div class="result-outof">out of 10 correct</div>
+      <div class="result-tier" id="resultTier">Tier</div>
+      <p class="result-msg" id="resultMsg">Message</p>
+
+      <div class="recap">
+        <div class="recap-title">Your answer recap</div>
+        <div id="recapList"></div>
+      </div>
+
+      <div class="cta-card">
+        <div class="cta-eyebrow">Next step</div>
+        <h3 class="cta-title">Claim your free 1-week trial</h3>
+        <p class="cta-desc">Live Cambridge &amp; Edexcel classes with Eng. Muhammad Mikram and PIAS's other teachers - Accounting, O-Level, IGCSE and A-Level. No card, no commitment, just your first week on us.</p>
+        <a class="btn btn-primary" href="https://wa.me/923214314700?text=Hi%20PIAS!%20I%20just%20took%20the%20accounting%20quiz%20and%20I%27d%20like%20to%20claim%20my%20free%201-week%20trial." target="_blank" rel="noopener">Claim my free trial →</a>
+      </div>
+
+      <div class="share-row">
+        <button class="btn btn-ghost" onclick="copyLink()">Copy link to share</button>
+        <button class="btn btn-ghost" onclick="restartQuiz()">Retake quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    Built by <a href="#" target="_blank">PIAS - Pakistan International Academy for Studies</a><br>
+    Pearson Edexcel International GCSE (9-1) Accounting (4AC1)
+  </div>
+
+</div>
+
+<div class="toast" id="toast"><svg class="mi" viewBox="0 0 20 20" fill="none" style="color:#20140A"><path d="M5 10.5l3.2 3.2L15 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Link copied</div>
+
+<script>
+/* ================= ICONS (inline SVG, no emoji) ================= */
+const ICON_CHECK = '<svg class="ic" viewBox="0 0 20 20" fill="none"><path d="M5 10.5l3.2 3.2L15 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_CROSS = '<svg class="ic" viewBox="0 0 20 20" fill="none"><path d="M6 6l8 8M14 6l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICON_TROPHY = '<svg class="ic" viewBox="0 0 20 20" fill="none"><path d="M6 4h8v3.2a4 4 0 0 1-8 0V4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 5H3.8A1.8 1.8 0 0 0 4.9 8.1L6 8.6M14 5h2.2a1.8 1.8 0 0 1-1.1 3.1L14 8.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 11.2V14M7.3 16h5.4M8 14h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const ICON_BOLT = '<svg class="ic" viewBox="0 0 20 20" fill="none"><path d="M11 2.5L4.5 11.5h4.2L8 17.5l6.5-9.6h-4.2L11 2.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+const ICON_TREND = '<svg class="ic" viewBox="0 0 20 20" fill="none"><path d="M3 14l5-5 3 3 6-6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 5h4v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_SPROUT = '<svg class="ic" viewBox="0 0 20 20" fill="none"><path d="M10 17V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M10 10C10 6.5 7.5 5 4 5c0 3.5 2 6 6 5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 8c0-2.8 2-4 5-4 0 3-1.6 5-5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+
+/* ================= DATA ================= */
+const QUESTIONS = [
+  {
+    topic: "Business Organisation",
+    text: "What is the primary objective of a private sector organisation?",
+    options: [
+      "To provide essential services to the public free of charge",
+      "To maximize profit for the owners of the business",
+      "To be funded solely by government grants and tax revenue",
+      "To regulate and manage public infrastructure"
+    ],
+    correct: 1,
+    explain: "Private sector organisations exist primarily to make a profit for their owners. Public sector organisations, by contrast, are government-owned and exist to provide essential services to the public."
+  },
+  {
+    topic: "Business Organisation",
+    text: "Sarah is a sole trader running a local floristry business. Her business has unpaid debts of $15,000, but the business bank account only holds $5,000. Which statement is true about Sarah's liability?",
+    options: [
+      "Sarah is only liable for the $5,000 in the business account, because she has limited liability",
+      "Sarah has unlimited liability - her personal assets can be seized to pay the remaining $10,000",
+      "Sarah's business is a separate legal entity, so creditors cannot sue her personally",
+      "The government will cover the unpaid $10,000 using public sector funding"
+    ],
+    correct: 1,
+    explain: "A sole trader has unlimited liability. There's no legal distinction between the owner and the business, so Sarah is personally liable for all business debts the business itself can't cover."
+  },
+  {
+    topic: "Business Organisation",
+    text: "Under the Partnership Act 1890, if no formal Deed of Partnership has been drawn up, how should profits and losses be shared between partners?",
+    options: [
+      "In proportion to the capital contributed by each partner",
+      "Shared equally among all partners",
+      "Allocated entirely to the managing partner",
+      "Based on the hours worked by each partner"
+    ],
+    correct: 1,
+    explain: "Section 24 of the Partnership Act 1890 states that without a formal Deed of Partnership, all partners are entitled to share equally in profits and losses - regardless of capital contributed."
+  },
+  {
+    topic: "Stakeholders",
+    text: "A Trade Payable wants to assess whether a business is safe enough to be sold goods on credit. Which source of information is of most immediate interest to them?",
+    options: [
+      "The Statement of Financial Position, to analyse short-term liquidity",
+      "The Statement of Changes in Equity, to check capital balances",
+      "Staff morale reports and customer feedback surveys",
+      "The partnership's Appropriation Account"
+    ],
+    correct: 0,
+    explain: "Suppliers care about short-term liquidity - can this business pay what it owes when it falls due? That's exactly what the Statement of Financial Position shows."
+  },
+  {
+    topic: "Accounting Concepts",
+    text: "A retailer holds inventory that originally cost $8,000. Its net realisable value has since dropped to $5,000. Under which concept must it be valued at $5,000?",
+    options: [
+      "Consistency concept",
+      "Prudence concept",
+      "Business Entity concept",
+      "Money Measurement concept"
+    ],
+    correct: 1,
+    explain: "Under the prudence concept, profits must never be overstated and anticipated losses must be recognised immediately - so inventory is valued at the lower of cost and net realisable value."
+  },
+  {
+    topic: "Accounting Concepts",
+    text: "A firm used $900 of electricity in December 2025, but the bill wasn't received or paid until January 2026. Under the accruals concept, which period records the expense?",
+    options: [
+      "January 2026, when the cash is paid",
+      "December 2025, when the electricity was consumed",
+      "Shared equally across the full 2026 financial year",
+      "It shouldn't be recorded - it's immaterial"
+    ],
+    correct: 1,
+    explain: "The accruals (matching) concept records expenses and revenues in the period they're incurred or earned - not when the cash actually moves."
+  },
+  {
+    topic: "Accounting Concepts",
+    text: "An airline bought a $12 desk stapler and expensed it immediately instead of capitalising and depreciating it over 5 years. Which concept justifies this?",
+    options: [
+      "Consistency concept",
+      "Materiality concept",
+      "Business Entity concept",
+      "Accruals concept"
+    ],
+    correct: 1,
+    explain: "The materiality concept says financial statements should only bother recording significant items. $12 is immaterial to an airline - capitalising it would just create admin work with zero benefit to decision-makers."
+  },
+  {
+    topic: "Capital & Revenue Expenditure",
+    text: "Which of these would be classified as Capital Expenditure for a logistics company?",
+    options: [
+      "Purchasing a brand-new delivery van for $35,000",
+      "Buying fuel for delivery vans, $1,200",
+      "Paying $450 for annual van insurance",
+      "Repairing a puncture on a van's tyre for $60"
+    ],
+    correct: 0,
+    explain: "Capital expenditure buys or improves a non-current asset - something that keeps delivering benefit for more than one year. Fuel, insurance and repairs are all ongoing running costs, so they're revenue expenditure."
+  },
+  {
+    topic: "Business Documentation",
+    text: "A customer returns faulty goods to a supplier. Which document does the supplier issue to reduce what the customer owes?",
+    options: [
+      "Invoice",
+      "Purchase Order",
+      "Credit Note",
+      "Statement of Account"
+    ],
+    correct: 2,
+    explain: "A credit note is issued by the seller to the buyer to acknowledge a return or overcharge - it reduces the balance the customer owes."
+  },
+  {
+    topic: "Correction of Errors",
+    text: "A $200 rent payment was recorded correctly in the cash book but was debited to the electricity expense account in the ledger. What type of error is this?",
+    options: [
+      "Error of Omission",
+      "Error of Commission",
+      "Error of Principle",
+      "Error of Original Entry"
+    ],
+    correct: 1,
+    explain: "This is an error of commission - the entry landed in the wrong account, but still within the correct class of account (both rent and electricity are operating expenses). If it had gone into a different class entirely - say, a non-current asset account - that would be an error of principle."
+  }
+];
+
+/* ================= STATE ================= */
+let current = 0;
+let answered = false;
+let score = 0;
+let xp = 0;
+let userAnswers = []; // {selected, correct}
+
+/* ================= NAV ================= */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function startQuiz(){
+  current = 0; score = 0; xp = 0; answered = false; userAnswers = [];
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function restartQuiz(){
+  startQuiz();
+}
+
+/* ================= QUIZ RENDER ================= */
+function renderQuestion(){
+  answered = false;
+  const q = QUESTIONS[current];
+  document.getElementById('qCount').textContent = `Question ${current+1} of ${QUESTIONS.length}`;
+  document.getElementById('qTopic').textContent = q.topic;
+  document.getElementById('qText').textContent = q.text;
+  document.getElementById('xpCount').textContent = xp;
+
+  const barPct = (current) / QUESTIONS.length * 100;
+  document.getElementById('qBar').style.width = barPct + '%';
+
+  const optsWrap = document.getElementById('qOptions');
+  optsWrap.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i);
+    optsWrap.appendChild(btn);
+  });
+
+  document.getElementById('qExplain').classList.remove('show');
+  document.getElementById('qExplain').innerHTML = '';
+  document.getElementById('nextRow').classList.remove('show');
+  document.getElementById('nextBtn').textContent = current === QUESTIONS.length - 1 ? 'See my results →' : 'Next question →';
+}
+
+function selectAnswer(i){
+  if(answered) return;
+  answered = true;
+  const q = QUESTIONS[current];
+  const isCorrect = i === q.correct;
+  if(isCorrect){ score++; xp += 10; } else { xp += 2; }
+  userAnswers.push({selected:i, correct:isCorrect});
+
+  const opts = document.querySelectorAll('.opt');
+  opts.forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === q.correct) btn.classList.add('correct');
+    else if(idx === i) btn.classList.add('wrong');
+    else btn.classList.add('dim');
+  });
+
+  document.getElementById('xpCount').textContent = xp;
+
+  const exp = document.getElementById('qExplain');
+  exp.innerHTML = `<div class="tag ${isCorrect ? 'right' : 'wrong'}">${isCorrect ? ICON_CHECK + ' Correct - +10 XP' : ICON_CROSS + ' Not quite - +2 XP'}</div><span>${q.explain}</span>`;
+  exp.classList.add('show');
+
+  document.getElementById('nextRow').classList.add('show');
+}
+
+function nextQuestion(){
+  current++;
+  if(current >= QUESTIONS.length){
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+/* ================= RESULTS ================= */
+function showResults(){
+  document.getElementById('qBar').style.width = '100%';
+
+  showScreen('screen-results');
+  document.getElementById('scoreNum').textContent = score;
+
+  let tier, msg, tierIcon;
+  if(score >= 9){
+    tier = "Top Class"; tierIcon = ICON_TROPHY;
+    msg = "Examiner-level instincts. A little sharpening on the tricky terminology and you're set for full marks.";
+  } else if(score >= 7){
+    tier = "Sharp Mind"; tierIcon = ICON_BOLT;
+    msg = "Solid foundation - you know the concepts. A focused trial week can close the small gaps before the real paper.";
+  } else if(score >= 4){
+    tier = "Building Momentum"; tierIcon = ICON_TREND;
+    msg = "You've got the basics, but a few core concepts need reinforcing before exam day. This is exactly what the trial week is for.";
+  } else {
+    tier = "Fresh Start"; tierIcon = ICON_SPROUT;
+    msg = "Everyone starts somewhere - the good news is these are learnable patterns, not talent. One trial class will show you how fast this clicks.";
+  }
+  document.getElementById('resultTier').innerHTML = `${tierIcon} ${tier}`;
+  document.getElementById('resultMsg').textContent = msg;
+
+  const recapWrap = document.getElementById('recapList');
+  recapWrap.innerHTML = '';
+  userAnswers.forEach((a, i) => {
+    const q = QUESTIONS[i];
+    const div = document.createElement('div');
+    div.className = 'recap-item';
+    div.innerHTML = `<span class="recap-icon ${a.correct ? 'r':'w'}">${a.correct ? ICON_CHECK : ICON_CROSS}</span><span class="recap-q"><b style="color:var(--cream)">Q${i+1}.</b> ${q.text}</span>`;
+    recapWrap.appendChild(div);
+  });
+
+  if(score >= 7) launchConfetti();
+}
+
+/* ================= SHARE ================= */
+function copyLink(){
+  const url = window.location.href.split('#')[0];
+  navigator.clipboard.writeText(url).then(() => {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }).catch(() => {
+    const t = document.getElementById('toast');
+    t.textContent = url;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  });
+}
+
+/* ================= CONFETTI (lightweight canvas) ================= */
+function launchConfetti(){
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = window.innerWidth * dpr;
+  canvas.height = window.innerHeight * dpr;
+  canvas.style.width = window.innerWidth + 'px';
+  canvas.style.height = window.innerHeight + 'px';
+  ctx.scale(dpr, dpr);
+
+  const colors = ['#F0D585', '#C79A3D', '#F6F1E2', '#3ECF8E'];
+  const pieces = Array.from({length: 90}, () => ({
+    x: Math.random() * window.innerWidth,
+    y: -20 - Math.random() * 200,
+    r: 4 + Math.random() * 5,
+    c: colors[Math.floor(Math.random()*colors.length)],
+    vy: 2 + Math.random() * 3,
+    vx: -1.5 + Math.random() * 3,
+    rot: Math.random() * 360,
+    vr: -6 + Math.random() * 12
+  }));
+
+  let frame = 0;
+  const maxFrames = 220;
+  function tick(){
+    ctx.clearRect(0,0,window.innerWidth, window.innerHeight);
+    pieces.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r*0.6);
+      ctx.restore();
+    });
+    frame++;
+    if(frame < maxFrames){
+      requestAnimationFrame(tick);
+    } else {
+      ctx.clearRect(0,0,window.innerWidth, window.innerHeight);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+window.addEventListener('resize', () => {
+  const canvas = document.getElementById('confetti-canvas');
+  canvas.width = 0; canvas.height = 0;
+});
+</script>
+
+</body>
+</html>
